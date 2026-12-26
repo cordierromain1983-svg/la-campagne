@@ -1,7 +1,7 @@
 /**
  * La campagne : suivi en direct des équipes.
  * À coller dans un nouveau projet sur https://script.google.com, puis à déployer en « Application web ».
- * Données reçues : code de partie, numéro d'équipe, lettres choisies, score. Aucun nom.
+ * Données reçues : code de partie, numéro et nom d'équipe, lettres choisies, score. Aucun prénom.
  * Les parties de plus de deux jours s'effacent d'elles-mêmes.
  */
 var ROOM = /^[A-Z]{4}$/;
@@ -42,11 +42,12 @@ function doPost(e) {
       return sortie({ ok: true });
     }
     if (!/^[ABCD]{0,8}$/.test(b.ch) || ['cm1', 'c5'].indexOf(b.lv) < 0 || !(b.cl >= 0 && b.cl <= 100)) return sortie({ err: 'format' });
+    var nom = typeof b.nom === 'string' ? b.nom.replace(/[<>]/g, '').trim().slice(0, 28) : '';
     var cur = lire(p, cle);
     // Deux appareils dans la même équipe : le premier choix reçu compte.
     if (cur && !b.reset && (b.ch.indexOf(cur.ch) !== 0 || (cur.lv !== b.lv && cur.ch))) return sortie({ ok: false, cur: cur });
     if (!cur) menage(p);
-    p.setProperty(cle, JSON.stringify({ t: b.t, lv: b.lv, ch: b.ch, cl: Math.round(b.cl), ts: Date.now() }));
+    p.setProperty(cle, JSON.stringify({ t: b.t, lv: b.lv, nom: nom, ch: b.ch, cl: Math.round(b.cl), ts: Date.now() }));
     return sortie({ ok: true });
   } finally { verrou.releaseLock(); }
 }

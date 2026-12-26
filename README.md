@@ -18,8 +18,8 @@ Si vous modifiez `Code.gs` dans Google : **Déployer > Gérer les déploiements 
 ## Jouer
 
 - Formateur : ouvrir l'adresse, puis **Je suis le formateur**. Projeter le code à scanner.
-- Équipes : scanner, choisir son numéro, puis CM1 ou 5e.
+- Équipes : scanner, choisir son numéro, trouver un nom, puis CM1 ou 5e, et se répartir les personnages.
 
 ## Données
 
-Code de partie, numéro d'équipe, lettres choisies et score. Aucun nom, aucun compte. Les parties s'effacent après deux jours, au lancement d'une nouvelle.
+Code de partie, numéro et nom d'équipe, lettres choisies et score. Aucun compte. Les prénoms saisis pour les personnages restent sur l'appareil de l'équipe : ils ne sont jamais envoyés. Les parties s'effacent après deux jours, au lancement d'une nouvelle.
