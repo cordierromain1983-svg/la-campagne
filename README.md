@@ -5,21 +5,17 @@ Jeu de simulation sur la gestion de classe. Douze équipes mènent chacune leur 
 - `index.html` : tout le jeu, dans un seul fichier.
 - `Code.gs` : le suivi en direct, à installer dans Google Apps Script.
 
-## 1. Mettre le jeu en ligne
+## Adresse du jeu
 
-Dans ce dépôt : **Settings > Pages > Deploy from a branch**, branche `main`, dossier `/ (root)`, puis **Save**. L'adresse apparaît au bout d'une ou deux minutes.
+https://cordierromain1983-svg.github.io/la-campagne/
 
-## 2. Brancher le suivi
+## Suivi en direct
 
-1. Ouvrir https://script.google.com, puis **Nouveau projet**.
-2. Remplacer le contenu par celui de `Code.gs`, puis enregistrer.
-3. **Déployer > Nouveau déploiement > Application web**. Exécuter en tant que : **Moi**. Accès : **Tout le monde**.
-4. Copier l'adresse qui finit par `/exec`.
-5. Dans `index.html`, tout en haut du premier script, la coller entre les guillemets de `SUIVI_URL = ""`.
+Il est branché : le script Google s'appelle **La campagne - suivi** (https://script.google.com). Son adresse est dans `index.html`, à la ligne `SUIVI_URL`.
 
-Sans cette adresse, le jeu fonctionne, mais le formateur saisit les scores à la main.
+Si vous modifiez `Code.gs` dans Google : **Déployer > Gérer les déploiements > Modifier**, puis **Nouvelle version**. L'adresse reste la même.
 
-## 3. Jouer
+## Jouer
 
 - Formateur : ouvrir l'adresse, puis **Je suis le formateur**. Projeter le code à scanner.
 - Équipes : scanner, choisir son numéro, puis CM1 ou 5e.
